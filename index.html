@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI Calculator</title>
+    <meta
+      name="description"
+      content="A responsive BMI calculator with metric and imperial units, BMI categories, health tips, dark mode, and a BMI scale visualization."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="app-shell">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Health dashboard</p>
+          <h1>BMI Calculator</h1>
+          <p class="hero-text">
+            Calculate your BMI instantly, understand your category, and get practical tips tailored to your result.
+          </p>
+        </div>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+          <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+          <span class="theme-toggle__text">Dark mode</span>
+        </button>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel calculator-panel" aria-labelledby="calculatorTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Calculator</p>
+              <h2 id="calculatorTitle">Enter your details</h2>
+            </div>
+            <div class="unit-switch" role="tablist" aria-label="Unit selection">
+              <button class="unit-switch__button is-active" type="button" data-unit="metric" aria-pressed="true">Metric</button>
+              <button class="unit-switch__button" type="button" data-unit="imperial" aria-pressed="false">Imperial</button>
+            </div>
+          </div>
+
+          <form class="calculator-form" id="bmiForm">
+            <div class="input-grid metric-fields" data-fields="metric">
+              <label class="field">
+                <span>Weight (kg)</span>
+                <input id="weightKg" name="weightKg" type="number" min="1" step="0.1" placeholder="e.g. 70" required />
+              </label>
+              <label class="field">
+                <span>Height (cm)</span>
+                <input id="heightCm" name="heightCm" type="number" min="1" step="0.1" placeholder="e.g. 175" required />
+              </label>
+            </div>
+
+            <div class="input-grid imperial-fields is-hidden" data-fields="imperial">
+              <label class="field">
+                <span>Weight (lb)</span>
+                <input id="weightLb" name="weightLb" type="number" min="1" step="0.1" placeholder="e.g. 154" />
+              </label>
+              <label class="field">
+                <span>Height (ft)</span>
+                <input id="heightFt" name="heightFt" type="number" min="0" step="1" placeholder="e.g. 5" />
+              </label>
+              <label class="field">
+                <span>Height (in)</span>
+                <input id="heightIn" name="heightIn" type="number" min="0" step="1" placeholder="e.g. 9" />
+              </label>
+            </div>
+
+            <div class="actions">
+              <button class="primary-button" type="submit">Calculate BMI</button>
+              <button class="secondary-button" type="button" id="resetButton">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="resultTitle">
+          <div class="panel-heading compact">
+            <div>
+              <p class="section-kicker">Result</p>
+              <h2 id="resultTitle">Your BMI snapshot</h2>
+            </div>
+          </div>
+
+          <div class="result-card" id="resultCard" data-category="none">
+            <div class="result-topline">
+              <div>
+                <p class="result-label">BMI</p>
+                <p class="result-value" id="bmiValue">--</p>
+              </div>
+              <div class="status-pill" id="statusPill">Awaiting input</div>
+            </div>
+
+            <p class="result-copy" id="resultCopy">
+              Use the calculator to get your BMI, category, and personalized guidance.
+            </p>
+
+            <div class="bmi-meter" aria-label="BMI scale visualization">
+              <div class="bmi-meter__scale">
+                <span class="scale-segment underweight">Underweight</span>
+                <span class="scale-segment healthy">Healthy</span>
+                <span class="scale-segment overweight">Overweight</span>
+                <span class="scale-segment obese">Obese</span>
+              </div>
+              <div class="bmi-meter__pointer" id="bmiPointer" style="left: 0%;">
+                <span class="pointer-value" id="pointerValue">--</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel insights-panel" aria-labelledby="insightsTitle">
+        <div class="panel-heading compact">
+          <div>
+            <p class="section-kicker">Health suggestions</p>
+            <h2 id="insightsTitle">Personalized tips</h2>
+          </div>
+        </div>
+        <div class="tips-card" id="tipsCard">
+          <p class="tips-intro">Your suggestions will appear here after you calculate your BMI.</p>
+          <ul class="tips-list" id="tipsList"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
